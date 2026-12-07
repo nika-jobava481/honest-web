@@ -273,7 +273,7 @@ const hwReady = new Promise(r => (hwResolve = r));
       h.style.cssText = 'position:absolute;top:0;left:0;z-index:2147483646;pointer-events:none';
       html.append(h);
       tagRoot = h.attachShadow({ mode: 'closed' });
-      tagRoot.innerHTML = '<style>div{position:absolute;font:600 11px/1.35 system-ui,sans-serif;color:#fff;padding:2px 7px;border-radius:4px;white-space:nowrap;box-shadow:0 1px 3px #0005}</style>';
+      tagRoot.innerHTML = '<style>div{position:absolute;box-sizing:border-box;width:max-content;font:600 11px/1.35 system-ui,sans-serif;color:#fff;padding:2px 7px;border-radius:4px;white-space:nowrap;box-shadow:0 1px 3px #0005}</style>';
       addEventListener('scroll', schedulePlace, { passive: true, capture: true });
       addEventListener('resize', schedulePlace);
     }
@@ -292,11 +292,33 @@ const hwReady = new Promise(r => (hwResolve = r));
     placing = true;
     requestAnimationFrame(() => {
       placing = false;
+      const done = [], range = document.createRange();
       for (const [el, t] of tags) {
         const r = el.getBoundingClientRect();
-        t.style.display = el.isConnected && (r.width || r.height) ? '' : 'none';
-        t.style.left = r.left + scrollX + 'px';
-        t.style.top = Math.max(0, r.top + scrollY - 21) + 'px';
+        const show = el.isConnected && (r.width || r.height);
+        t.style.display = show ? '' : 'none';
+        if (!show) continue;
+        // sit after the end of the text's last line, so the label never covers the page's own words
+        range.selectNodeContents(el);
+        const own = [...range.getClientRects()].filter(q => q.width);
+        const end = own.length ? own[own.length - 1] : r;
+        let block = el; // an inline element (like a crossed-out price) may have more text after it on the same line
+        while (block.parentElement && getComputedStyle(block).display.startsWith('inline')) block = block.parentElement;
+        range.selectNodeContents(block);
+        const mid = end.top + end.height / 2;
+        const lineEnd = Math.max(end.right, ...[...range.getClientRects()].filter(q => q.width && q.top <= mid && q.bottom >= mid).map(q => q.right));
+        t.style.whiteSpace = t.style.maxWidth = '';
+        let x = lineEnd + 8;
+        const room = Math.floor(innerWidth - 4 - x);
+        if (t.offsetWidth > room && room >= 140) { t.style.whiteSpace = 'normal'; t.style.maxWidth = room + 'px'; } // wrap into the free space
+        const w = t.offsetWidth, h = t.offsetHeight;
+        let y = end.top + (end.height - h) / 2;
+        if (w > room) { x = r.left; y = r.top - h - 4; } // no room on the right: above
+        x = Math.max(0, x);
+        for (let i = 0; i < 20 && done.some(d => x < d.x + d.w && d.x < x + w && y < d.y + d.h && d.y < y + h); i++) y += h + 2; // don't stack on another label
+        done.push({ x, y, w, h });
+        t.style.left = x + scrollX + 'px';
+        t.style.top = Math.max(0, y + scrollY) + 'px';
       }
     });
   }

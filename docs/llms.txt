@@ -1,0 +1,16 @@
+# Honest Web
+
+> Honest Web is a free, open-source Chrome extension that makes every website calmer, more honest and safer. It rejects cookie banners, exposes manipulative design (dark patterns) such as fake countdown timers, pressure messages and fake discounts, shows the real total at checkout, warns about lookalike scam sites, and gives each site a trust grade from A to F. It runs entirely on the user's computer, collects no data, and each of its 45 features can be switched off.
+
+Key facts:
+- Price: free. No ads, no account, no paid tier.
+- Platform: Google Chrome (Manifest V3) on Windows, macOS, Linux and ChromeOS.
+- Privacy: no server, no analytics; all data stays in the user's Chrome storage.
+- AI: optional. Translation, summaries and plain-language rewriting use Chrome's built-in on-device AI only after the user agrees once.
+- It is not an ad blocker; it targets dark patterns, scams and annoyances.
+- Shortcuts: Alt+Shift+R reader view, Alt+Shift+T translate, Alt+Shift+click to hide any element.
+
+## Pages
+- [Home and FAQ](https://nika-jobava481.github.io/honest-web/): what it does, feature list, questions
+- [Privacy policy](https://nika-jobava481.github.io/honest-web/privacy.html): what is stored and when the network is used
+- [Source code](https://github.com/nika-jobava481/honest-web): GitHub repository, issues and install steps

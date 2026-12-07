@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- A made-up shop full of tricks, used only to take the store screenshots (see store/listing.md). -->
+<title>Brightline Store — Aurora Wireless Headphones</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Aurora Wireless Headphones","offers":{"@type":"Offer","price":"89.00","priceCurrency":"USD"}}
+</script>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f2937; background: #f3f4f6; }
+  .top { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 14px 40px; font-weight: 800; font-size: 20px; color: #7c3aed; }
+  main { max-width: 1100px; margin: 24px auto; display: grid; grid-template-columns: 420px 1fr; gap: 32px; padding: 0 24px; }
+  .pic { height: 380px; border-radius: 16px; background: radial-gradient(circle at 50% 45%, #c4b5fd 0 70px, #7c3aed 71px 120px, #ede9fe 121px); }
+  .panel { background: #fff; border-radius: 16px; padding: 20px 26px; }
+  h1 { margin: 0 0 6px; font-size: 28px; }
+  .price { font-size: 26px; font-weight: 700; } del { color: #9ca3af; font-size: 18px; }
+  .red { color: #dc2626; font-weight: 600; }
+  .buy { background: #7c3aed; color: #fff; border: 0; border-radius: 10px; padding: 12px 28px; font: 600 16px system-ui; }
+  .rev { border-top: 1px solid #e5e7eb; padding: 6px 0; } .stars { color: #f59e0b; }
+  .co div { display: flex; justify-content: space-between; max-width: 380px; }
+  .co label { display: block; margin: 6px 0; }
+  #cookie { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #ccc; padding: 16px 40px; }
+</style>
+</head>
+<body>
+  <div class="top">Brightline Store</div>
+  <main>
+    <div>
+      <div class="pic"></div>
+      <div class="panel" id="reviews" style="margin-top:20px"><b>Customer reviews</b></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h1>Aurora Wireless Headphones</h1>
+        <p class="price">Was <del>$249.00</del> now $89.00</p>
+        <p>Deal ends in <b id="timer">00:09:59</b></p>
+        <p class="red">Only 2 left in stock!</p>
+        <p>23 people are viewing this right now</p>
+        <p>Includes a 30-day free trial of Brightline Music, then $9.99/month.</p>
+        <button class="buy">Add to cart</button>
+      </div>
+      <div class="panel co" style="margin-top:20px">
+        <h2 style="margin-top:0">Checkout</h2>
+        <div><span>Aurora Wireless Headphones</span><span>$89.00</span></div>
+        <div><span>Service fee:</span><span>$7.99</span></div>
+        <div><span>Processing fee</span><span>$3.50</span></div>
+        <div><b>Total:</b><b>$100.49</b></div>
+        <p></p>
+        <label><input type="checkbox" checked> Add 2-year protection plan (+$29)</label>
+        <label><input type="checkbox" checked> Sign me up for the newsletter</label>
+        <p><button class="buy">Pay now</button> &nbsp; <a href="#">No thanks, I don’t like saving money</a></p>
+      </div>
+    </div>
+  </main>
+  <div id="cookie">We use cookies to improve your experience. <button onclick="this.parentNode.remove()">Reject all</button> <button onclick="this.parentNode.remove()">Accept all</button></div>
+<script>
+  let left = 599; // restarts on every visit: a fake timer
+  setInterval(() => { left--; timer.textContent = '00:0' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); }, 1000);
+  const texts = ['Amazing sound, best headphones ever!', 'Amazing sound, best headphones ever!', 'Amazing sound, best headphones ever!', 'Love them!', 'Great product!', 'Perfect!', 'Amazing sound, best headphones ever!', 'Five stars!'];
+  texts.forEach((t, i) => reviews.insertAdjacentHTML('beforeend', `<div itemprop="review" class="rev"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span> <time datetime="2026-11-0${1 + (i % 2)}"></time> ${t}</div>`));
+</script>
+</body>
+</html>

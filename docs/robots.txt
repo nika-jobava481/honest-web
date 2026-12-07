@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nika-jobava481.github.io/honest-web/sitemap.xml

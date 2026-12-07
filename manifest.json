@@ -2,11 +2,9 @@
   "manifest_version": 3,
   "name": "Honest Web",
   "version": "0.3.0",
-  "description": "Makes every site calmer, more honest and safer: rejects cookie banners, exposes dark patterns, fake discounts and scam sites. Every feature can be switched off.",
-  "permissions": [
-    "storage",
-    "activeTab"
-  ],
+  "description": "Rejects cookie banners, exposes fake timers, fake discounts and scam sites, hides pop-ups. Private: runs on your computer.",
+  "homepage_url": "https://nika-jobava481.github.io/honest-web/",
+  "permissions": ["storage"],
   "background": {
     "service_worker": "background.js"
   },
