@@ -128,13 +128,17 @@ hwReady.then(async ctx => {
 
   async function simplify(wrap, btn) {
     if (!('LanguageModel' in self)) return note(wrap, NO_AI);
-    const avail = await LanguageModel.availability();
+    // Chrome warns unless the output language is named; it only supports a few, so fall back to English
+    const pageLang = (document.documentElement.lang || '').split('-')[0].toLowerCase();
+    const lmOpts = { expectedOutputs: [{ type: 'text', languages: [['de', 'en', 'es', 'fr', 'ja'].includes(pageLang) ? pageLang : 'en'] }] };
+    const avail = await LanguageModel.availability(lmOpts);
     if (avail === 'unavailable') return note(wrap, NO_AI);
     if (!(await allowed(avail, askInReader(wrap)))) return note(wrap, OFF);
     btn.disabled = true;
     const paras = [...wrap.querySelectorAll('p,li,blockquote')].filter(p => p.textContent.trim().length > 40 && !p.closest('.note'));
     try {
       const base = await LanguageModel.create({
+        ...lmOpts,
         initialPrompts: [{ role: 'system', content: 'Rewrite the text the user sends in plain, simple language that a 12-year-old can understand. Keep every fact, number and name. Use short sentences. Reply with only the rewritten text, in the same language as the input.' }],
         monitor: progress(p => note(wrap, `Downloading Chrome’s on-device AI (only this once)… ${p}%`)),
       });

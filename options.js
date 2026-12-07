@@ -52,13 +52,14 @@
   document.querySelector(`input[name=ai][value="${ai}"]`).checked = true;
   for (const r of document.querySelectorAll('input[name=ai]'))
     r.onchange = async () => { r.value ? await chrome.storage.sync.set({ ai: r.value }) : await chrome.storage.sync.remove('ai'); flash(); showAiStatus(); };
+  const lmOpts = { expectedOutputs: [{ type: 'text', languages: ['en'] }] }; // Chrome warns without an output language
   async function showAiStatus() {
     const choice = document.querySelector('input[name=ai]:checked').value;
     if (!('LanguageModel' in self) && !('Summarizer' in self)) {
       $('#aiStatus').textContent = 'Status: this Chrome doesn’t have built-in AI (it needs Chrome 138 or newer on a desktop computer). The AI features will say so if you try them.';
       return;
     }
-    const avail = await (self.LanguageModel || self.Summarizer).availability().catch(() => 'unavailable');
+    const avail = await (self.LanguageModel || self.Summarizer).availability(lmOpts).catch(() => 'unavailable');
     $('#aiStatus').textContent = 'Status: ' + ({
       available: 'the AI model is already on this computer and ready ✓',
       downloadable: 'the AI model is not downloaded yet.',
@@ -73,6 +74,7 @@
     $('#aiDownload').disabled = true;
     try {
       const m = await (self.LanguageModel || self.Summarizer).create({
+        ...lmOpts,
         monitor: mon => mon.addEventListener('downloadprogress', e => ($('#aiStatus').textContent = `Status: downloading… ${Math.round(e.loaded * 100)}%`)),
       });
       m.destroy();
