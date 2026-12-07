@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Honest Web",
+  "version": "0.3.0",
+  "description": "Makes every site calmer, more honest and safer: rejects cookie banners, exposes dark patterns, fake discounts and scam sites. Every feature can be switched off.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Honest Web"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "main-world.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "settings.js",
+        "content.js",
+        "money.js",
+        "focus.js",
+        "safety.js",
+        "ai.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

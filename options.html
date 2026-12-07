@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Honest Web settings</title>
+<style>
+  body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 15px/1.5 system-ui, sans-serif; color: #1f2937; }
+  h1 { margin: 0 0 4px; color: #16a34a; }
+  .lead { color: #6b7280; margin: 0 0 24px; }
+  fieldset { border: 1px solid #e5e7eb; border-radius: 10px; margin: 0 0 20px; padding: 6px 18px; }
+  legend { font-weight: 700; padding: 0 6px; }
+  .row { padding: 12px 0; border-top: 1px solid #f3f4f6; }
+  .row:first-of-type { border-top: 0; }
+  .row.focus { background: #f0fdf4; margin: 0 -10px; padding: 12px 10px; border-radius: 8px; }
+  .top { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+  .top input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+  .top b { display: block; font-weight: 600; }
+  .top small { color: #6b7280; }
+  .state { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; background: #dcfce7; color: #166534; vertical-align: 2px; }
+  .state.off { background: #f3f4f6; color: #6b7280; }
+  details { margin: 6px 0 0 32px; }
+  summary { cursor: pointer; color: #2563eb; font-size: 14px; width: fit-content; }
+  .help { margin-top: 8px; padding: 4px 14px 10px; border-left: 3px solid #16a34a; background: #f9fafb; border-radius: 0 8px 8px 0; }
+  .help h4 { margin: 10px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #16a34a; }
+  .help p { margin: 0; }
+  .help .default { margin-top: 10px; font-size: 13px; color: #6b7280; }
+  .tools { margin: 0 0 18px; }
+  .hint { color: #6b7280; font-size: 14px; }
+  .inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0 12px; }
+  .inline input, .inline select { font: inherit; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+  #limitMin { width: 70px; }
+  .choice { display: block; margin: 6px 0; cursor: pointer; }
+  a { color: #2563eb; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  .g { display: inline-block; width: 26px; text-align: center; color: #fff; font-weight: 700; border-radius: 6px; }
+  ul { padding-left: 18px; }
+  button { padding: 7px 14px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; font: inherit; cursor: pointer; margin-right: 8px; }
+  button:hover { background: #f3f4f6; }
+  #saved { position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: #fff; padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; }
+  @media (prefers-color-scheme: dark) { body { background: #111827; color: #e5e7eb; } fieldset, .row { border-color: #374151; } .help { background: #1f2937; } .row.focus { background: #14532d55; } summary { color: #60a5fa; } button { background: #1f2937; color: inherit; border-color: #4b5563; } }
+</style>
+</head>
+<body>
+  <h1>Honest Web</h1>
+  <p class="lead">Switch any feature on or off. Not sure what one does? Click <b>What does this do?</b> under it. Changes apply to pages you open or reload after this.</p>
+  <p class="tools"><button id="expand">Show all explanations</button> <a href="#ai">On-device AI</a> · <a href="feedback.html">Send feedback or report a bug</a></p>
+  <div id="groups"></div>
+  <fieldset id="ai">
+    <legend>On-device AI (optional)</legend>
+    <p class="hint">Three features use the AI built into Chrome: <b>Translate pages</b>, <b>Summary</b> and <b>Plain language</b>. It runs on your own computer, so your text is never sent anywhere. Everything else in Honest Web works without it.</p>
+    <p class="hint">Chrome has to download it once: a few gigabytes for Summary and Plain language, much less for translation. Honest Web never starts that download without your OK.</p>
+    <p id="aiStatus" class="hint">Checking what Chrome has…</p>
+    <label class="choice"><input type="radio" name="ai" value=""> Ask me the first time I use an AI feature</label>
+    <label class="choice"><input type="radio" name="ai" value="yes"> Allow Chrome to download it when needed</label>
+    <label class="choice"><input type="radio" name="ai" value="no"> Don’t download it, and hide the AI buttons</label>
+    <p><button id="aiDownload" hidden>Download the AI model now</button></p>
+  </fieldset>
+  <fieldset id="limits">
+    <legend>Time limits</legend>
+    <p class="hint">Choose how many minutes a day you want to spend on a site. <b>Reminder</b> shows a gentle message when the time is up; <b>Block</b> covers the site with a "Time’s up" screen (with a "5 more minutes" button). Needs "Daily time limits for sites" switched on above.</p>
+    <ul id="limitList"></ul>
+    <form id="limitForm" class="inline">
+      <input id="limitSite" placeholder="youtube.com" required>
+      <input id="limitMin" type="number" min="1" max="1440" value="30" required> min/day
+      <select id="limitMode"><option value="">Reminder</option><option value="1">Block</option></select>
+      <button>Add</button>
+    </form>
+  </fieldset>
+  <fieldset id="sites">
+    <legend>Trust grades of sites you visited</legend>
+    <p class="hint">A = honest, F = full of tricks. Based only on what Honest Web saw on your own visits; this list never leaves your computer.</p>
+    <table><thead><tr><th>Grade</th><th>Site</th><th>Visits</th><th>Tricks seen</th></tr></thead><tbody id="siteRows"></tbody></table>
+    <p><button id="exportSites">Export as file</button> <button id="clearSites">Clear grades</button></p>
+  </fieldset>
+  <fieldset>
+    <legend>Sites where Honest Web is off</legend>
+    <ul id="paused"></ul>
+  </fieldset>
+  <p>
+    <button id="reset">Restore default settings</button>
+    <button id="forget">Forget zapped elements, timers and "this site is fine" choices</button>
+    <button id="forgetPrices">Forget price history</button>
+  </p>
+  <div id="saved">Saved</div>
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

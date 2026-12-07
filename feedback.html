@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Honest Web — send feedback</title>
+<style>
+  body { max-width: 640px; margin: 40px auto; padding: 0 20px; font: 15px/1.5 system-ui, sans-serif; color: #1f2937; }
+  h1 { margin: 0 0 4px; color: #16a34a; }
+  .lead, .hint { color: #6b7280; }
+  label { display: block; margin: 16px 0 6px; font-weight: 600; }
+  .inline { display: inline-flex; gap: 6px; align-items: center; font-weight: 400; margin: 0 14px 0 0; cursor: pointer; }
+  textarea, input[type=text] { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; }
+  textarea { min-height: 140px; resize: vertical; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; color: #2563eb; }
+  pre { background: #f3f4f6; padding: 12px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; }
+  .send { margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+  button { padding: 8px 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
+  button.main { background: #16a34a; border-color: #16a34a; color: #fff; }
+  button:hover { filter: brightness(.96); }
+  #done { color: #16a34a; font-weight: 600; min-height: 1.5em; }
+  [hidden] { display: none !important; }
+  @media (prefers-color-scheme: dark) { body { background: #111827; color: #e5e7eb; } textarea, input[type=text], button { background: #1f2937; color: inherit; border-color: #4b5563; } pre { background: #1f2937; } }
+</style>
+</head>
+<body>
+  <h1>Send feedback</h1>
+  <p class="lead">Found a bug, a site that broke, or have an idea? Tell me. Nothing is sent automatically: you see the whole report and send it yourself.</p>
+
+  <label>What is it about?</label>
+  <span id="types">
+    <label class="inline"><input type="radio" name="type" value="Bug" checked> Something doesn’t work</label>
+    <label class="inline"><input type="radio" name="type" value="Site broken"> A site looks or works wrong</label>
+    <label class="inline"><input type="radio" name="type" value="Missed or wrong label"> A trick was missed / wrongly flagged</label>
+    <label class="inline"><input type="radio" name="type" value="Idea"> Idea</label>
+    <label class="inline"><input type="radio" name="type" value="Other"> Other</label>
+  </span>
+
+  <label for="msg">Your message</label>
+  <textarea id="msg" placeholder="What happened? What did you expect? Steps to make it happen again help a lot."></textarea>
+
+  <div id="urlRow">
+    <label class="inline" style="margin-top:14px"><input type="checkbox" id="useUrl"> Include the page address</label>
+    <input type="text" id="url" placeholder="https://…">
+  </div>
+  <label class="inline" style="margin-top:14px"><input type="checkbox" id="useTech" checked> Include technical details (versions and which settings you changed — no personal data)</label>
+
+  <details>
+    <summary>See exactly what will be sent</summary>
+    <pre id="preview"></pre>
+  </details>
+
+  <div class="send">
+    <button class="main" id="viaGithub" hidden>Open a GitHub issue</button>
+    <button class="main" id="viaEmail" hidden>Send by email</button>
+    <button class="main" id="viaForm" hidden>Open the feedback form</button>
+    <button id="copy">Copy report</button>
+  </div>
+  <p id="done"></p>
+  <p class="hint" id="noChannel" hidden>Copy the report and paste it wherever the developer asked you to send feedback.</p>
+
+  <script src="settings.js"></script>
+  <script src="feedback.js"></script>
+</body>
+</html>

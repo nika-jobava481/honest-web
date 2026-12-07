@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShadyShop checkout — Honest Web demo</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Product","name":"The Ultimate Gadget","offers":{"@type":"Offer","price":"79.00","priceCurrency":"USD"}},
+ {"@type":"Recipe","name":"Five-minute pancakes","recipeYield":"2 people","prepTime":"PT5M","cookTime":"PT10M",
+  "recipeIngredient":["1 cup flour","1 egg","1 cup milk","1 tbsp sugar"],
+  "recipeInstructions":[{"@type":"HowToStep","text":"Whisk everything together."},{"@type":"HowToStep","text":"Fry small circles in a hot pan, 1 minute per side."}]}
+]}
+</script>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 110px 20px 90px; }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; height: 56px; background: #111; color: #fff; display: flex; align-items: center; padding: 0 20px; }
+  .appbar { position: fixed; top: 56px; left: 0; right: 0; background: #2563eb; color: #fff; padding: 6px 20px; }
+  #cookie { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 2px solid #333; padding: 16px; }
+  #modal { position: fixed; inset: 15% 20%; background: #fff; border: 2px solid #333; padding: 24px; z-index: 10; }
+  #backdrop { position: fixed; inset: 0; background: #0008; z-index: 9; }
+  #log { background: #f0fdf4; border: 1px solid #16a34a; padding: 10px; white-space: pre-line; }
+  .box { border: 1px solid #ddd; padding: 14px; margin: 14px 0; border-radius: 8px; }
+</style>
+</head>
+<body oncontextmenu="return false" oncopy="return false">
+  <div class="topbar">ShadyShop — sticky header</div>
+  <div class="appbar">ShadyShop is better in the app! <b>Get the app</b></div>
+
+  <h1>The Ultimate Gadget</h1>
+  <div id="log">What Honest Web did will be logged here:</div>
+
+  <div class="box">
+    <p>Deal ends in <b id="timer">00:09:59</b></p>
+    <p>Flash sale: <span><span><b id="bh">02</b> Hours</span> <span><b id="bm">15</b> Minutes</span> <span><b id="bs">30</b> Seconds</span></span></p>
+    <p>Only 2 left in stock!</p>
+    <p>14 people are viewing this right now</p>
+  </div>
+
+  <div class="box">
+    <p>Was <del>$199.00</del> now <b>$79.00</b> — 60% off!</p>
+    <p>Start your 7-day free trial, then $14.99/month. Cancel anytime.</p>
+  </div>
+
+  <div class="box">
+    <h2>Checkout</h2>
+    <div>Gadget <span>$79.00</span></div>
+    <div>Service fee: <span>$12.99</span></div>
+    <div>Booking fee <span>$4.00</span></div>
+    <div>Total: <span>$95.99</span></div>
+    <fieldset><legend>Shipping</legend>
+      <label><input type="radio" name="ship" checked> Express delivery $9.99</label><br>
+      <label><input type="radio" name="ship"> Standard delivery FREE</label>
+    </fieldset>
+    <label><input type="checkbox" checked> Add travel protection insurance (+$19)</label><br>
+    <label><input type="checkbox" checked> Subscribe me to the newsletter</label><br>
+    <label><input type="checkbox" checked> Remember me</label> ← should NOT be flagged
+    <p><button>Pay now</button> <a href="#">No thanks, I hate saving money</a></p>
+  </div>
+
+  <div class="box">
+    <p><a href="https://example.com/?id=7&utm_source=mail&fbclid=abc">Tracked link</a> ·
+       <a href="https://www.google.com/url?q=https://example.org/page&sa=D">Google-wrapped link</a></p>
+    <p>Lying link: <a href="https://evil.example.net/login">paypal.com/login</a> · Short link (hover): <a href="https://bit.ly/3x">bit.ly/3x</a></p>
+    <p><button id="notify">Ask for notifications</button> <button id="leave">Arm "Leave site?"</button></p>
+    <p><input type="password" placeholder="Paste a password here" onpaste="return false"></p>
+    <p><small>Account · <a href="#">Cancel subscription</a></small></p>
+  </div>
+
+  <div class="box" style="position:relative">
+    <p style="filter:blur(5px)">This answer is blurred so you sign up, but the whole text is already in the page. With "Remove sign up to read blur" on, Honest Web removes the blur so you can read it.</p>
+    <div style="position:absolute;inset:0;background:#fffc;display:grid;place-items:center">Sign up to continue reading</div>
+  </div>
+
+  <section class="box"><h2>You might also like</h2><p>Endless other gadgets…</p></section>
+  <div id="reviews" class="box"><h2>Reviews</h2></div>
+
+  <article>
+    <p>This paragraph is the article Reader view should pick up (Alt+Shift+R). Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <p>Try selecting this text and right-clicking: the page blocks it, Honest Web undoes that. Alt+Shift+click this paragraph to zap it.</p>
+  </article>
+
+  <div id="cookie">We use cookies to improve your experience. <button onclick="log('Cookie banner: REJECTED'); this.parentNode.remove()">Reject all</button> <button onclick="this.parentNode.remove()">Accept all</button></div>
+
+<script>
+  const log = s => (document.getElementById('log').textContent += '\n✔ ' + s);
+  // Fake timer: always restarts at 10 minutes on every load.
+  let left = 599;
+  setInterval(() => { left--; document.getElementById('timer').textContent = '00:' + String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); }, 1000);
+  // Second fake timer, digits and words in separate boxes, also restarts each load.
+  let left2 = 2 * 3600 + 15 * 60 + 30;
+  setInterval(() => { left2--; const p = n => String(n).padStart(2, '0'); bh.textContent = p(Math.floor(left2 / 3600)); bm.textContent = p(Math.floor(left2 % 3600 / 60)); bs.textContent = p(left2 % 60); }, 1000);
+  // Ten suspicious reviews: all 5 stars, copy-paste, same few days.
+  for (let i = 0; i < 10; i++) document.getElementById('reviews').insertAdjacentHTML('beforeend',
+    `<div itemprop="review" class="box"><span aria-label="5 out of 5 stars">★★★★★</span> <time datetime="2026-11-0${1 + (i % 3)}"></time><p>${i < 6 ? 'Best gadget ever, I recommend it to everyone I know!' : 'Love it!'}</p></div>`);
+  // Newsletter pop-up after 1.5s.
+  setTimeout(() => {
+    document.body.insertAdjacentHTML('beforeend', '<div id="backdrop"></div><div id="modal"><h2>Wait! Get 10% off</h2><p>Join our newsletter.</p><input type="email" placeholder="Email"></div>');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { if (getComputedStyle(document.getElementById('modal')).display === 'none') log('Newsletter pop-up: HIDDEN'); }, 1500);
+  }, 1500);
+  document.getElementById('notify').onclick = () => Notification.requestPermission().then(p => log('Notification prompt answered: ' + p));
+  document.getElementById('leave').onclick = () => { onbeforeunload = e => { e.preventDefault(); return 'sure?'; }; log('"Leave site?" armed — try closing the tab (blocked only if that toggle is on)'); };
+  log('Page URL after load: ' + location.search);
+</script>
+</body>
+</html>
